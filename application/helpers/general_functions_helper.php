@@ -196,3 +196,14 @@ function time_string_to_secs($time_string)
     return ($hours * 3600 ) + ($mins * 60 ) + $secs;
      
 }
+
+/**
+ * Transliterate common accented characters and replace any character outside
+ * [a-zA-Z0-9_.-] with an underscore, stripping any path components.
+ */
+function sanitize_upload_filename($name)
+{
+    $name = basename((string) $name);
+    $name = strtr($name, 'ÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÒÓÔÕÖÙÚÛÜÝàáâãäåçèéêëìíîïðòóôõöùúûüýÿ', 'AAAAAACEEEEIIIIOOOOOUUUUYaaaaaaceeeeiiiioooooouuuuyy');
+    return preg_replace('/[^a-zA-Z0-9_.\-]/', '_', $name);
+}

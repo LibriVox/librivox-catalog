@@ -198,13 +198,24 @@ class Validator extends Private_Controller
 			}
 
 			$project = $this->project_model->get($project_id);
+			if (empty($project) || empty($project->validator_dir)
+				|| strpos($project->validator_dir, '..') !== FALSE
+				|| !preg_match('/^[a-z0-9_-][a-z0-9_.-]*$/iD', $project->validator_dir))
+			{
+				$error = array('error' => 'Invalid project validator directory');
+				echo json_encode(array($error));
+				return;
+			}
+
+			if (empty($_FILES['userfile']['name']))
+			{
+				$error = array('error' => 'No file uploaded');
+				echo json_encode(array($error));
+				return;
+			}
 
 			//Format the name
-			$name = $_FILES['userfile']['name'];
-			$name = strtr($name, 'ÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÒÓÔÕÖÙÚÛÜÝàáâãäåçèéêëìíîïðòóôõöùúûüýÿ', 'AAAAAACEEEEIIIIOOOOOUUUUYaaaaaaceeeeiiiioooooouuuuyy');
-
-			// replace characters other than letters, numbers and . by _
-			$name = preg_replace('/^[a-z0-9A-Z_\-]+$/', '_', $name);
+			$name = sanitize_upload_filename($_FILES['userfile']['name']);
 
 			//Your upload directory, see CI user guide
 			$config['upload_path'] = $this->blue_imp->getPath_img_upload_folder() . '/' . $project->validator_dir;
