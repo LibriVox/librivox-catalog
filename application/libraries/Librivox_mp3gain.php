@@ -45,48 +45,60 @@ class Librivox_mp3gain
 	{
 		if (empty($dir) || empty($map)) return false;
 
-		$this->flag 	= ' -o  ';
+		$this->flag = '-o';
 
-		foreach ($map as $key=>$file_name)
+		foreach ($map as $key => $file_name)
 		{
-			$command = $this->mp3gain .  ' ' . $this->flag . $dir. $file_name;
-			exec($command, $output);
-
-			$parts = explode("\t", $output[1]);
-
-			unset($output);
+			$output = $this->_run($this->flag, $dir, $file_name);
+			if (isset($output[1]))
+			{
+				$parts = explode("\t", $output[1]);
+			}
 		}
 	}
 
 
 	public function analyze_file($dir, $file_name)
 	{
-		if (empty($file_name)) return false;
+		if (empty($dir) || empty($file_name)) return false;
 
-		$this->flag 	= ' -o  ';
+		$this->flag = '-o';
 
-		$command = $this->mp3gain .  ' ' . $this->flag . $dir. $file_name;
-		exec($command, $output);
+		$output = $this->_run($this->flag, $dir, $file_name);
+		if (!isset($output[1])) return false;
 
-		$parts = explode("\t", $output[1]);
-
-		return $parts;
-
+		return explode("\t", $output[1]);
 	}
 
 
 	public function adjust($dir, $map)
 	{
-
 		if (empty($dir) || empty($map)) return false;
 
-		$this->flag 	= ' -q -k -r ';
+		$this->flag = '-q -k -r';
 
-		foreach ($map as $key=>$file_name)
+		foreach ($map as $key => $file_name)
 		{
-			exec($this->mp3gain .  ' ' . $this->flag . $dir. $file_name, $output);
-
-			unset($output);
+			$this->_run($this->flag, $dir, $file_name);
 		}
+	}
+
+	/**
+	 * Execute mp3gain against a single validated file inside $dir.
+	 */
+	private function _run($flags, $dir, $file_name)
+	{
+		if (empty($dir) || empty($file_name) || !is_string($file_name) || !is_dir($dir)) return array();
+		if (basename($file_name) !== $file_name) return array();
+
+		$path = rtrim($dir, '/\\') . DIRECTORY_SEPARATOR . $file_name;
+		if (!is_file($path)) return array();
+		if ($path[0] === '-') $path = '.' . DIRECTORY_SEPARATOR . $path;
+
+		$command = $this->mp3gain . ' ' . trim($flags) . ' ' . escapeshellarg($path);
+		$output = array();
+		exec($command, $output);
+
+		return $output;
 	}
 }
