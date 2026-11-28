@@ -21,9 +21,21 @@ class Delete_frozen_files extends CI_Controller
 		{
 			foreach ($frozen_projects as $key => $project)
 			{
-				$dir = './' . DIR_VALIDATOR . '/' . $project->validator_dir;
+				if (empty($project->validator_dir)
+					|| !is_string($project->validator_dir)
+					|| strpos($project->validator_dir, '..') !== FALSE
+					|| !preg_match('/^[a-z0-9_-][a-z0-9_.-]*$/iD', $project->validator_dir))
+				{
+					continue;
+				}
 
-				$cmd = 'rm -R ' . $dir;
+				$dir = './' . DIR_VALIDATOR . '/' . $project->validator_dir;
+				if (!is_dir($dir))
+				{
+					continue;
+				}
+
+				$cmd = 'rm -R -- ' . escapeshellarg($dir);
 
 				exec($cmd);
 			}
