@@ -6,13 +6,13 @@ class getid3_wrapper
 {
 	public function __construct()
 	{
-		require_once('getid3/getid3.php');
+		require_once(APPPATH . '../vendor/james-heinrich/getid3/getid3/getid3.php');
 	}
 
 	public function write_tag($filename, $tag_data)
 	{
-		require_once('getid3/write.php');
-		require_once('getid3/write.id3v1.php');
+		require_once(APPPATH . '../vendor/james-heinrich/getid3/getid3/write.php');
+		require_once(APPPATH . '../vendor/james-heinrich/getid3/getid3/write.id3v1.php');
 
 		$tagwriter = new getid3_writetags;
 
