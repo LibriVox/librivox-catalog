@@ -246,7 +246,7 @@ class Page extends Catalog_controller
   					$return_value =	$this->_formatted_full_keywords_string($project_id); 
   				}
     				break;
-  			case "secondary_list";
+  			case "secondary_list":
     				if ($project_has_long_keywords_list)
   				{
   					$return_value =	$this->_formatted_full_keywords_string($project_id);
