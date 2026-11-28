@@ -83,7 +83,7 @@ class Uploader extends Public_Controller
 		$this->data['mcs'] = $this->user_model->get_dropdown_by_role('mc', true, false);
 		asort($this->data['mcs'], SORT_NATURAL | SORT_FLAG_CASE);
 
-		$this->data['mcs'] += array('-----' => '-----', 'tests' => 'tests', 'covers' => 'covers', 'bloopers' => 'bloopers', 'xx-nonproject' => 'xx-nonproject');
+		$this->data['mcs'] += array('-----' => '-----') + $this->_get_special_mc_dirs();
 
 		$this->template->add_css('css/bootstrap.css');
 		$this->template->add_css('css/uploader/jquery.fileupload-ui.css');
@@ -107,25 +107,37 @@ class Uploader extends Public_Controller
 		$this->template->render();
 	}
 
+	private function _get_special_mc_dirs()
+	{
+		return array('tests' => 'tests', 'covers' => 'covers', 'bloopers' => 'bloopers', 'xx-nonproject' => 'xx-nonproject');
+	}
+
 	// Function called by the form
 	public function upload_file()
 	{
 		if ($_POST)
 		{
 			$mc = $this->input->post('mc');
-			if (empty($mc))
+			$this->load->model('user_model');
+			$allowed_mcs = $this->user_model->get_dropdown_by_role('mc', false, false) + $this->_get_special_mc_dirs();
+
+			if (empty($mc) || !is_string($mc) || !array_key_exists($mc, $allowed_mcs)
+				|| strpos($mc, '..') !== FALSE || strpos($mc, '/') !== FALSE || strpos($mc, '\\') !== FALSE)
 			{
-				$error = array('error' => 'You must select an MC for the project');
+				$error = array('error' => 'You must select a valid MC for the project');
+				echo json_encode(array($error));
+				return;
+			}
+
+			if (empty($_FILES['userfile']['name']))
+			{
+				$error = array('error' => 'No file uploaded');
 				echo json_encode(array($error));
 				return;
 			}
 
 			//Format the name
-			$name = $_FILES['userfile']['name'];
-			$name = strtr($name, 'ÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÒÓÔÕÖÙÚÛÜÝàáâãäåçèéêëìíîïðòóôõöùúûüýÿ', 'AAAAAACEEEEIIIIOOOOOUUUUYaaaaaaceeeeiiiioooooouuuuyy');
-
-			// replace characters other than letters, numbers and . by _
-			$name = preg_replace('/^[a-z0-9A-Z_\-]+$/', '_', $name);
+			$name = sanitize_upload_filename($_FILES['userfile']['name']);
 
 			//Your upload directory, see CI user guide
 			$config['upload_path'] = $this->getPath_img_upload_folder() . $mc;
