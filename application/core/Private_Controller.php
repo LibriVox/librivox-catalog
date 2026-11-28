@@ -28,11 +28,7 @@ class Private_Controller extends MY_Controller
 			redirect('auth/login');
 		}
 
-		$allowed_groups = array(PERMISSIONS_ADMIN, PERMISSIONS_BCS, PERMISSIONS_MCS, PERMISSIONS_PLS);
-		if (!$this->librivox_auth->has_permission($allowed_groups, $this->data['user_id']))
-		{
-			redirect('auth/error_no_permission');
-		}
+		$this->_require_groups(array(PERMISSIONS_ADMIN, PERMISSIONS_BCS, PERMISSIONS_MCS, PERMISSIONS_PLS));
 
 		$this->data['user_id'] = $this->librivox_auth->get_user_id();
 
@@ -75,6 +71,23 @@ class Private_Controller extends MY_Controller
 		);
 
 		$this->data['profile_modal'] = $this->load->view('private/common/profile_modal', $this->roles, true);
+	}
+
+	/**
+	 * Require the current user to belong to one of $allowed_groups, terminating
+	 * execution immediately on failure so controller methods cannot still run.
+	 */
+	protected function _require_groups($allowed_groups)
+	{
+		if (!$this->librivox_auth->has_permission($allowed_groups, $this->data['user_id']))
+		{
+			if ($this->input->is_ajax_request())
+			{
+				$this->ajax_output(array('message' => 'You have no access permissions to this screen'), FALSE);
+			}
+
+			redirect('auth/error_no_permission');
+		}
 	}
 
 	public function _render($view, $data)

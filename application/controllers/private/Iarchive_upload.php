@@ -3,6 +3,13 @@
 class Iarchive_upload extends Private_Controller
 {
 
+	public function __construct()
+	{
+		parent::__construct();
+
+		$this->_require_groups(array(PERMISSIONS_ADMIN, PERMISSIONS_MCS));
+	}
+
 	public function upload()
 	{
 		set_time_limit(0);
