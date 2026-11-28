@@ -21,7 +21,7 @@
 
 		if ($project_type != 'solo')
 		{
-			echo '[img]' . base_url() . "${project_img_url}[/img]\n";
+			echo '[img]' . base_url() . "{$project_img_url}[/img]\n";
 			echo lang('project_launch_template_if_you_have_trouble'), "\n";
 		}
 
@@ -57,12 +57,12 @@
 		if (!empty($notice_msg))
 		{
 			echo "\n";
-			echo "[color=red]${notice_msg}[/color]\n";
+			echo "[color=red]{$notice_msg}[/color]\n";
 		}
 	}
 
 	echo "\n";
-	echo "[quote]$brief_summary ${summaryauthor}[/quote]\n";
+	echo "[quote]$brief_summary {$summaryauthor}[/quote]\n";
 
 	if ($project_type == 'solo' || $project_type == 'collaborative' || $project_type == 'dramatic')
 	{
