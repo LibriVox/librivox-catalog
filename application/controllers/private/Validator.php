@@ -8,17 +8,7 @@ class Validator extends Private_Controller
 		parent::__construct();
 
 		//check permissions
-		$allowed_groups = array(PERMISSIONS_ADMIN, PERMISSIONS_MCS);
-		if (!$this->librivox_auth->has_permission($allowed_groups, $this->data['user_id']))
-		{
-			if ($this->input->is_ajax_request())
-			{
-				echo "You have no access permissions to this screen";
-				return false; //we should log attempt
-			}
-
-			redirect('auth/error_no_permission');
-		}
+		$this->_require_groups(array(PERMISSIONS_ADMIN, PERMISSIONS_MCS));
 
 		$this->load->model('project_model');
 
