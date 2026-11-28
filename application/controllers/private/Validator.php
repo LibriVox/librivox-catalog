@@ -144,11 +144,14 @@ class Validator extends Private_Controller
 	// this is where we do it
 	function save_validator_dir()
 	{
-		//see if name is unique
-		$this->form_validation->set_rules('project_id', 'project_id', 'trim|required|xss_clean');
-		$this->form_validation->set_rules('validator_dir', 'Validator directory name', 'trim|required|xss_clean|is_unique[projects.validator_dir]');
+		//see if name is unique and contains only safe directory characters
+		$this->form_validation->set_rules('project_id', 'project_id', 'trim|required|xss_clean|is_natural_no_zero');
+		$this->form_validation->set_rules('validator_dir', 'Validator directory name', 'trim|required|xss_clean|alpha_dash|is_unique[projects.validator_dir]');
 
-		if ($this->form_validation->run() == false) $this->ajax_output(array('message' => 'Sorry, that directory name has already been used'), FALSE);
+		if ($this->form_validation->run() == false)
+		{
+			$this->ajax_output(array('message' => trim(strip_tags($this->form_validation->error_string()))), FALSE);
+		}
 
 		$project_id = $this->input->post('project_id');
 		$validator_dir = $this->input->post('validator_dir');
@@ -156,6 +159,10 @@ class Validator extends Private_Controller
 		$this->load->model('project_model');
 
 		$project = $this->project_model->get($project_id);
+		if (empty($project))
+		{
+			$this->ajax_output(array('message' => 'Unable to locate project with that id'), FALSE);
+		}
 
 		$validator_dir .= '_' . date('ym');
 
