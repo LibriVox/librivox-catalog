@@ -96,4 +96,4 @@
 	</section><!-- end .header-wrap -->	
 
 
-	<input type="hidden" id="primary_key" value="<?= $primary_key; ?>">
+	<input type="hidden" id="primary_key" value="<?= (int)$primary_key; ?>">
