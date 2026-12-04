@@ -110,7 +110,7 @@ class Search extends Catalog_controller
 		//var_dump($this->data['advanced_search_form']);return;
 
 		$this->data['search_category'] = (empty($search_category)) ? 'author' : $search_category;
-		$this->data['primary_key'] = (empty($query['primary_key'])) ? 0 : $query['primary_key'];
+		$this->data['primary_key'] = (empty($query['primary_key'])) ? 0 : (int)$query['primary_key'];
 		$this->data['search_page'] = $this->data['advanced_search_form']['search_page'];
 
 		$this->data['statuses'] = array('all' => 'All', 'complete' => 'Complete', 'in_progress' => 'In Progress', 'open' => 'Open');
