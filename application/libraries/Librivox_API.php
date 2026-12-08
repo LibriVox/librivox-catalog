@@ -210,6 +210,10 @@ class Librivox_API{
 					$filter = explode(",", str_replace(array("{", "}"), array("", ""), $params['fields']));
 				}
 
+				if (in_array('title_prefix', $filter, true))
+				{
+					$project['title_prefix'] = $row['title_prefix'] ?? '';
+				}
 				$project = array_intersect_key($project, array_flip($filter));
 			}
 
