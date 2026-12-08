@@ -92,6 +92,7 @@ class Feed_test extends TestCase
 					'=>',
 					'array (',
 					// Fields aside from the default.  We're not expecting even empty tags of these, unless requested.
+					'<title_prefix',
 					'<url_iarchive',
 					'<coverart',
 					'<sections',
@@ -112,6 +113,7 @@ class Feed_test extends TestCase
 				),
 				'not_expected' => array(
 					'10389', // the book/project ID, since we did not allow/request that field.
+					'<title_prefix',
 					'url_text_source',
 					'<language>',
 					'copyright_year',
@@ -129,6 +131,21 @@ class Feed_test extends TestCase
 					'coverart_pdf'
 				)
       ),
+
+			// The article is available as a separately selectable field.
+			array(
+				'params' => '?id=19058&format=json&fields[]=title&fields[]=title_prefix',
+				'format' => 'json',
+				'expected' => array('"title":"Doctor\'s Red Lamp"', '"title_prefix":"The"'),
+				'not_expected' => array('"id":', '"description":'),
+			),
+
+			array(
+				'params' => '?id=19058&fields={title,title_prefix}',
+				'format' => 'xml',
+				'expected' => array('<title>Doctor\'s Red Lamp</title>', '<title_prefix>The</title_prefix>'),
+				'not_expected' => array('<id>', '<description>'),
+			),
 
       // A result of searching by author, with a fairly high limit set (in case of new books!), and with the 'extended' fields present.
       array(

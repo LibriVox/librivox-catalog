@@ -74,6 +74,7 @@ Example:<br>
 <ul>
 	<li>id - the LibriVox ID number for this recording project</li>
 	<li>title - the title of the work</li>
+	<li>title_prefix* - the leading article stored separately from the title (for example, "The"), or an empty string. Include it in the <code>fields</code> parameter to request it.</li>
 	<li>description - a blurb by the coordinator or reader</li>
 	<li>url_text_source - a link to the source text for this recording</li>
 	<li>language - the English display name for the language of the reading (e.g. "English", "French", "Multilingual")</li>
