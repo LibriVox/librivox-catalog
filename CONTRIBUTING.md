@@ -43,7 +43,7 @@ $ XDEBUG_MODE=coverage ./vendor/bin/phpunit -c application/tests/
 ```
 
 [phpunit]: https://phpunit.de/
-[ci-phpunit-test]: https://github.com/kenjis/ci-phpunit-test/
+[ci-phpunit-test]: https://github.com/pgee70/ci-phpunit-test/
 [composer]: https://getcomposer.org/
 
 
