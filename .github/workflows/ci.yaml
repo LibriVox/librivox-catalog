@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
 jobs:
   deploy-localdev:
-    uses: LibriVox/librivox-ansible/.github/workflows/localdev.yaml@master
+    uses: notartom/librivox-ansible/.github/workflows/localdev.yaml@resolute-php85
     with:
-      catalog_git_refspec: ${{ github.ref }}
+      catalog_git_refspec: refs/heads/php85
       catalog_git_version: FETCH_HEAD
-      playbooks_repo: LibriVox/librivox-ansible
-      playbooks_repo_ref: master
+      playbooks_repo: notartom/librivox-ansible
+      playbooks_repo_ref: resolute-php85

@@ -81,11 +81,11 @@ switch (ENVIRONMENT)
 		ini_set('display_errors', 0);
 		if (version_compare(PHP_VERSION, '5.3', '>='))
 		{
-			error_reporting(E_ALL & ~E_NOTICE & ~E_DEPRECATED & ~E_STRICT & ~E_USER_NOTICE & ~E_USER_DEPRECATED);
+			error_reporting(E_ALL & ~E_NOTICE & ~E_DEPRECATED & ~E_USER_NOTICE & ~E_USER_DEPRECATED);
 		}
 		else
 		{
-			error_reporting(E_ALL & ~E_NOTICE & ~E_STRICT & ~E_USER_NOTICE);
+			error_reporting(E_ALL & ~E_NOTICE & ~E_USER_NOTICE);
 		}
 	break;
 
@@ -103,7 +103,7 @@ switch (ENVIRONMENT)
  * This variable must contain the name of your "system" directory.
  * Set the path if it is not in the same directory as this file.
  */
-	$system_path = '../../system';
+	$system_path = '../../vendor/pocketarc/codeigniter/system';
 
 /*
  *---------------------------------------------------------------
@@ -325,7 +325,7 @@ switch (ENVIRONMENT)
 		// Assume Composer with a vendor directory parallel to the application directory
 		define('CI_PHPUNIT_TESTPATH', implode(
 			DIRECTORY_SEPARATOR,
-			[dirname(APPPATH), 'vendor', 'kenjis', 'ci-phpunit-test', 'application', 'tests', '_ci_phpunit_test']
+			[dirname(APPPATH), 'vendor', 'pgee70', 'ci-phpunit-test', 'application', 'tests', '_ci_phpunit_test']
 		).DIRECTORY_SEPARATOR);
 	}
 

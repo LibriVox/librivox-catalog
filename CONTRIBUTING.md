@@ -38,12 +38,12 @@ under [`application/tests`](./application/tests), and there's a README there
 that describes how to get started using [composer]. This is the crux of it:
 
 ```
-$ php composer.phar install
+$ composer install
 $ XDEBUG_MODE=coverage ./vendor/bin/phpunit -c application/tests/
 ```
 
 [phpunit]: https://phpunit.de/
-[ci-phpunit-test]: https://github.com/kenjis/ci-phpunit-test/
+[ci-phpunit-test]: https://github.com/pgee70/ci-phpunit-test/
 [composer]: https://getcomposer.org/
 
 

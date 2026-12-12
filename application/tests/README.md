@@ -1,6 +1,6 @@
 # Librivox Tests
 
-We're using [ci-phpunit-test](https://github.com/kenjis/ci-phpunit-test/) to
+We're using [ci-phpunit-test](https://github.com/pgee70/ci-phpunit-test/) to
 write PHPUnit tests with.
 
 To get started, you'll need to download a copy of PHPUnit: https://phpunit.de/
