@@ -88,7 +88,7 @@ Example:<br>
 	<li>totaltime - formatted total playback time</li>
 	<li>totaltimesecs - integer total playback time</li>
 	<li>authors - an object/array with information about each author of the text (pseudo-author "Various" is used for certain projects, such as Collections)</li>
-	<li>sections* - an object/array with information about each audio file recorded.  Included with 'extended=1'</li>
+	<li>sections* - an object/array with information about each audio file recorded, including the author of each section (useful for "Collection" projects, whose project author is "Various").  Included with 'extended=1'</li>
 	<li>genres* - an object/array with the names of genres provided for this project.  Included with 'extended=1'</li>
 	<li>translators* - an object/array with information about each translator of the text (if relevant).  Included with 'extended=1'</li>
 	<li>coverart_jpg* - the URL of a cover image for this project.  Included with 'coverart=1'</li>
@@ -147,7 +147,7 @@ Example:<br>
 	<li><strike>Add a per-request maxmimum record limit.  This will be a breaking change for some clients, but it has unfortunately
 		<a href="https://librivox.org/2026/09/16/librivox-api-update/">become necessary for performance reasons</a>.</strike> ADDED</li>
 	<li>Add rate-limiting, particularly on large requests.  As noted in the post linked above, we may add this if necessary.  If we do, clients making frequent requests may receive HTTP status code 429 "Too Many Requests".</li>
-	<li>Add author information for individual secions of "Collection" projects.  Perhaps also make that searchable?</li>
+	<li><strike>Add author information for individual secions of "Collection" projects.</strike> ADDED.  Perhaps also make that searchable?</li>
 </ul>
 </p>
 

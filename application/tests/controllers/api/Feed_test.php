@@ -206,6 +206,8 @@ class Feed_test extends TestCase
 					'<playtime>',
 					'<file_name>',
 					'<reader_id>12709</reader_id>',
+					'<id>217</id>', // The first section's author, Leo Tolstoy.  The project's own author is "Various".
+					'<last_name>Tolstoy</last_name>',
 					'<language>Yiddish</language>', // A later section is in Yiddish.
 					'<genre>',
 					'<id>62</id>', // Genre 62 is currently named "Anthologies", but that may change.
