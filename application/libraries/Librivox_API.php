@@ -249,24 +249,49 @@ class Librivox_API{
 
 	function _get_sections($project_id)
 	{
-		$result =  $this->db->select('s.id, s.section_number, s.title, s.mp3_64_url as listen_url, COALESCE(l.language, "English") AS language, COALESCE(s.playtime, 0) AS playtime, s.file_name', false)
+		$result =  $this->db->select('s.id, s.section_number, s.title, s.mp3_64_url as listen_url, COALESCE(l.language, "English") AS language, COALESCE(s.playtime, 0) AS playtime, s.file_name, a.id AS author_id, a.first_name AS author_first_name, a.last_name AS author_last_name, a.dob AS author_dob, a.dod AS author_dod', false)
 		->join('languages l', 'l.id=s.language_id', 'left outer')
+		->join('authors a', 'a.id=s.author_id', 'left outer')
 		->where('s.project_id', $project_id)
 		->get('sections s')
 		->result_array();
 
-		return $result;
+		return array_map(array($this, '_nest_section_authors'), $result);
 	}
 
 	function _get_section($id)
 	{
-		$result =  $this->db->select('s.id, s.section_number, s.title, s.mp3_64_url as listen_url, COALESCE(l.language, "English") AS language, COALESCE(s.playtime, 0) AS playtime, s.file_name', false)
+		$result =  $this->db->select('s.id, s.section_number, s.title, s.mp3_64_url as listen_url, COALESCE(l.language, "English") AS language, COALESCE(s.playtime, 0) AS playtime, s.file_name, a.id AS author_id, a.first_name AS author_first_name, a.last_name AS author_last_name, a.dob AS author_dob, a.dod AS author_dod', false)
 		->join('languages l', 'l.id=s.language_id', 'left outer')
+		->join('authors a', 'a.id=s.author_id', 'left outer')
 		->where('s.id', $id)
 		->get('sections s')
 		->row_array();
 
-		return $result;
+		if (empty($result)) return $result;
+
+		return $this->_nest_section_authors($result);
+	}
+
+	// Moves a section's joined author columns into an 'authors' list shaped like a project's
+	// authors, so that sections of "Collection" projects say who wrote each piece. The list is
+	// empty when the section has no author.
+	function _nest_section_authors($section)
+	{
+		$section['authors'] = array();
+		if (!empty($section['author_id']))
+		{
+			$section['authors'][] = array(
+				'id'			=> $section['author_id'],
+				'first_name'	=> $section['author_first_name'],
+				'last_name'		=> $section['author_last_name'],
+				'dob'			=> $section['author_dob'],
+				'dod'			=> $section['author_dod'],
+			);
+		}
+		unset($section['author_id'], $section['author_first_name'], $section['author_last_name'], $section['author_dob'], $section['author_dod']);
+
+		return $section;
 	}
 
 	function _get_readers($section_id)
