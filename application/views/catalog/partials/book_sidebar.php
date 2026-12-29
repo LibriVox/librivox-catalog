@@ -73,6 +73,8 @@
 
 		<?php if (!empty($project->url_text_source)): ?>
 			<p><a href="<?= $project->url_text_source ?>">Online text</a></p>
+		<?php else: ?>
+			<p>No online text available</p>
 		<?php endif; ?>
 
 		<?php if(!empty($authors)): foreach($authors as $author):?>
