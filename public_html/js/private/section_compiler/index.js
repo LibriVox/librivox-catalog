@@ -63,6 +63,7 @@ $(document).ready(function() {
 
 
 	//display & manage meta-data about rows
+	var default_language_id = $('#add_language_id').val();
 	$('.meta_data').live('click', function(){
 
 		var section_id 		= $(this).attr('data-section_id');
@@ -90,7 +91,7 @@ $(document).ready(function() {
 				$('#add_author').attr('data-add_author_id', section.author_id);
 				$('#add_source').val(section.source);
 				$('#add_playtime').val(section.playtime);
-				$('#add_language_id').val(section.language_id); 
+				$('#add_language_id').val(Number(section.language_id) || default_language_id);
 				$('#add_mp3_64_url').val(section.mp3_64_url); 
 				$('#add_mp3_128_url').val(section.mp3_128_url); 
 
@@ -221,7 +222,7 @@ $(document).ready(function() {
 					//reset
 					$('#add_author').val('');
 					$('#add_author').attr('data-add_author_id', 0);
-					$('#add_language_id').val(1); 
+					$('#add_language_id').val(default_language_id);
 					$('#add_playtime').val('');
 					$('#add_source').val('');
 					
