@@ -637,11 +637,12 @@ $('.submit_project_url').live('click', function(){
           complete: function(r){
             var response_obj = jQuery.parseJSON(r.responseText);
  
- 			if (response_obj.data.type == 'insert')
- 			{
-            	var html =  make_url_row(response_obj.data.project_url_id, url, label, order, project_id);
-            	$('#project_urls_list').append(html); 				
- 			}	
+            var saved_id = response_obj.data.project_url_id;
+            if (response_obj.data.type == 'insert')
+            {
+                $('#project_urls_list').append(make_url_row(saved_id, url, label, project_id));
+            }
+            $('#project_url_order_'+ saved_id).val(response_obj.data.order);
 
 
             //clear add form
@@ -654,11 +655,11 @@ $('.submit_project_url').live('click', function(){
 
 });
 
-function make_url_row(id, url, label, order, project_id)
+function make_url_row(id, url, label, project_id)
 {
 	return '<tr><td><input type="text" value="'+url+'" id="project_url_url_'+id+'"></td>'
 	+ '<td><input type="text" value="'+label+'" id="project_url_label_'+id+'"></td>'
-	+ '<td><input type="text" value="'+order+'" id="project_url_order_'+id+'" class="input-small"></td>'
+	+ '<td><input type="text" id="project_url_order_'+id+'" class="input-small"></td>'
 	+ '<td style="vertical-align: top !important;"><input type="button" value="Save" data-project_id="' + project_id +'" data-project_url_id="'+id+'" class="submit_project_url btn" style="margin-left:6px;">'
 	+ '<input type="button" value="Remove" data-project_url_id="'+id+'" class="remove_project_url btn" style="margin-left:6px;"></td></tr>';
 }

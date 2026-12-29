@@ -304,6 +304,11 @@ class Administer_projects extends Private_Controller
 
 		$this->load->model('project_url_model');
 
+		if ((!$fields['id'] || isset($fields['order'])) && trim($fields['order'] ?? '') === '')
+		{
+			$fields['order'] = 1;
+		}
+
 		if ($fields['id'])
 		{
 			$this->project_url_model->update($fields['id'], $fields);
@@ -318,7 +323,7 @@ class Administer_projects extends Private_Controller
 			$type = 'insert';
 		}
 
-		$this->ajax_output(array('message' => $message, 'project_url_id' => $fields['id'], 'type' => $type), TRUE, FALSE);
+		$this->ajax_output(array('message' => $message, 'project_url_id' => $fields['id'], 'type' => $type, 'order' => $fields['order'] ?? null), TRUE, FALSE);
 	}
 
 	public function get_project_urls()
