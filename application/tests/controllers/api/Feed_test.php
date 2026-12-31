@@ -96,6 +96,7 @@ class Feed_test extends TestCase
 					'<coverart',
 					'<sections',
 					'<genres',
+					'<keywords',
 				)
       ),
 
@@ -277,6 +278,14 @@ class Feed_test extends TestCase
 					'authors',
 					'genres'
 				)
+			),
+
+			// Keywords are an extended field and can be requested on their own.
+			array(
+				'params' => '?format=json&id=19058&extended=1&fields[]=keywords',
+				'format' => 'json',
+				'expected' => array('"keywords":[', '"doctors"'),
+				'not_expected' => array('"title":', '"genres":', '"authors":')
 			),
 
 			// Test the new maximum for limit (500, as of 2026-09)

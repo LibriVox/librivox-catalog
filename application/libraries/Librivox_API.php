@@ -141,6 +141,22 @@ class Librivox_API{
 
 		if (empty($result)) return false;
 
+		$filter = null;
+		if (!empty($params['fields']))
+		{
+			$fields = is_array($params['fields'])
+				? $params['fields']
+				: explode(",", str_replace(array("{", "}"), "", $params['fields']));
+			$filter = array_flip($fields);
+		}
+
+		// Load keywords for this page in one query, only when requested.
+		$keywords = array();
+		if ($extended && ($filter === null || isset($filter['keywords'])))
+		{
+			$keywords = $this->_get_keywords(array_column($result, 'id'));
+		}
+
 		foreach ($result as $key => $row) {
 			$project['id'] 				= $row['id'];
 			$project['title'] 			= $row['title'];
@@ -192,6 +208,9 @@ class Librivox_API{
 				// get genres
 				$project['genres']			= $this->_get_genres($row['id']);
 
+				// Keep distinct spellings even if the database ignores accents.
+				$project['keywords']		= array_values(array_unique($keywords[$row['id']] ?? array()));
+
 				// get translators
 				$project['translators']		= $this->_get_authors($row['id'], 'translator');
 
@@ -199,18 +218,9 @@ class Librivox_API{
 
 			// Filter out the list so only fields param request is returned (we can move some stuff higher to avoid all the extra queries)
 
-			if (!empty($params['fields']))
+			if ($filter !== null)
 			{
-				if (is_array($params['fields']))
-				{
-					$filter = $params['fields'];
-				}
-				else
-				{
-					$filter = explode(",", str_replace(array("{", "}"), array("", ""), $params['fields']));
-				}
-
-				$project = array_intersect_key($project, array_flip($filter));
+				$project = array_intersect_key($project, $filter);
 			}
 
 
@@ -290,6 +300,23 @@ class Librivox_API{
 		->result_array();
 
 		return $result;
+	}
+
+	function _get_keywords($project_ids)
+	{
+		$rows = $this->db->select('pk.project_id, k.value')
+			->join('project_keywords pk', 'pk.keyword_id = k.id')
+			->where_in('pk.project_id', $project_ids)
+			->order_by('k.value', 'asc')
+			->get('keywords k')
+			->result_array();
+
+		$keywords = array();
+		foreach ($rows as $row)
+		{
+			$keywords[$row['project_id']][] = $row['value'];
+		}
+		return $keywords;
 	}
 
 	function _build_author_project_id_list($author)
