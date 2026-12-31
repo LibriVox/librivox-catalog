@@ -90,6 +90,7 @@ Example:<br>
 	<li>authors - an object/array with information about each author of the text (pseudo-author "Various" is used for certain projects, such as Collections)</li>
 	<li>sections* - an object/array with information about each audio file recorded.  Included with 'extended=1'</li>
 	<li>genres* - an object/array with the names of genres provided for this project.  Included with 'extended=1'</li>
+	<li>keywords* - a list of keyword strings for the book, empty if none are assigned.  Included with 'extended=1'</li>
 	<li>translators* - an object/array with information about each translator of the text (if relevant).  Included with 'extended=1'</li>
 	<li>coverart_jpg* - the URL of a cover image for this project.  Included with 'coverart=1'</li>
 	<li>coverart_pdf* - the URL of a printable CD cover insert for this project, with track and runtime information.  Included with 'coverart=1'</li>
