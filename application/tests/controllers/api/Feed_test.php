@@ -47,6 +47,47 @@ class Feed_test extends TestCase
 		}
   }
 
+  public function test_audiobooks_coverart_json()
+  {
+		$response = $this->request('GET', '/api/feed/audiobooks/id/52?coverart=1&format=json');
+		$this->assertResponseCode(200);
+		$this->assertJson($response);
+
+		$data = json_decode($response, true);
+		$this->assertArrayHasKey('books', $data);
+		$this->assertCount(1, $data['books']);
+
+		$book = $data['books'][0];
+		$this->assertSame(
+			'https://www.archive.org/download/LibrivoxCdCoverArt12/Letters_Two_Brides_1110.jpg',
+			$book['coverart_jpg']
+		);
+		$this->assertSame(
+			'https://www.archive.org/download/LibrivoxCdCoverArt12/Letters_Two_Brides_1110.pdf',
+			$book['coverart_pdf']
+		);
+		$this->assertSame(
+			'https://www.archive.org/download/LibrivoxCdCoverArt12/Letters_Two_Brides_1110_thumb.jpg',
+			$book['coverart_thumbnail']
+		);
+  }
+
+  public function test_audiobooks_coverart_omitted_by_default_json()
+  {
+		$response = $this->request('GET', '/api/feed/audiobooks/id/52?format=json');
+		$this->assertResponseCode(200);
+		$this->assertJson($response);
+
+		$data = json_decode($response, true);
+		$this->assertArrayHasKey('books', $data);
+		$this->assertCount(1, $data['books']);
+
+		$book = $data['books'][0];
+		$this->assertArrayNotHasKey('coverart_jpg', $book);
+		$this->assertArrayNotHasKey('coverart_pdf', $book);
+		$this->assertArrayNotHasKey('coverart_thumbnail', $book);
+  }
+
   public static function provider()
   {
     return array(
