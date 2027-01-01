@@ -48,6 +48,28 @@ jobs:
       - name: Run PHPUnit
         run: XDEBUG_MODE=coverage ./vendor/bin/phpunit -c application/tests/
 
+      - name: Publish testdox summary
+        if: always()
+        run: |
+          if [ -f application/tests/build/logs/testdox.log ]; then
+            {
+              echo '### PHPUnit TestDox'
+              echo '```'
+              cat application/tests/build/logs/testdox.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phpunit-coverage
+          path: |
+            application/tests/build/coverage/
+            application/tests/build/logs/clover.xml
+          if-no-files-found: ignore
+
   deploy-localdev:
     uses: LibriVox/librivox-ansible/.github/workflows/localdev.yaml@master
     with:
