@@ -65,7 +65,18 @@ class Section_compiler extends Private_Controller
 		$this->data['sections'] = $this->section_model->get_full_sections_info($project_id);
 
 		$this->load->helper('general_functions_helper');
-		$this->data['recorded_languages'] = full_languages_dropdown('add_language_id');
+		$project = $this->data['project'];
+		$default_language_id = '';
+		if ($project->is_compilation && $project->language_id)
+		{
+			$this->load->model('language_model');
+			$language = $this->language_model->get($project->language_id);
+			if ($language && $language->three_letter_code !== 'mul')
+			{
+				$default_language_id = $project->language_id;
+			}
+		}
+		$this->data['recorded_languages'] = full_languages_dropdown('add_language_id', $default_language_id);
 
 		$this->data['statuses'] = $this->config->item('project_statuses');
 		unset($this->data['statuses']['']);  //remove Select One option
