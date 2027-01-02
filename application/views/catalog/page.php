@@ -1,7 +1,7 @@
 
 <?= $header;  ?>
 
-<div class="main-content">
+<div class="main-content book-page">
 	
 	
 	<?= $book_sidebar;  ?>
