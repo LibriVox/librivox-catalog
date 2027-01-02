@@ -1,5 +1,10 @@
 $(document).ready(function() {
 
+	// Let Bootstrap handle the click only, so a tap doesn't toggle the menu twice.
+	$('.nav-pills .dropdown').on('touchstart', function(e) {
+		e.stopPropagation();
+	});
+
 	$('.icon-remove').tooltip();
 	$('.icon-search').tooltip();
 
